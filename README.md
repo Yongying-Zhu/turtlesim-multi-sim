@@ -22,6 +22,7 @@ live visualization of projection latency and residual error.
 | 系统组成 | 需要多个仿真器、ROS 位姿通信、投影节点和 teleport 服务 | 结构较简单，不需要跨仿真器传输和重建状态 |
 | 可观测指标 | 可以观察 `err`、`skew` 和 `age`，用于分析投影误差、接收时差和数据新鲜度 | 组合显示不依赖投影，因此通常不需要这些重建指标 |
 | 适用观察内容 | 独立进程、异步状态传输、投影更新和分布式时序现象 | 共享环境中的多乌龟控制和直接状态显示 |
+| 噪声与真实环境影响 | turtlesim 是未加入物理与传感器噪声的理想环境，因此静止或充分对齐时的 `err` 通常为零或接近零；在真实系统中，即使为三个仿真器设置相同的噪声模型，独立采样、进程调度、通信和投影过程仍可能产生难以完全消除的额外偏差 | turtlesim 默认同样不包含真实噪声；如果引入噪声，同一仿真器可以在共同时间基准和统一模型下处理三只乌龟，并且不需要承担跨仿真器投影造成的额外损失 |
 
 ## Comparison of Two Multi-Agent Simulation Architectures
 
@@ -36,6 +37,7 @@ live visualization of projection latency and residual error.
 | System components | Requires multiple simulators, ROS pose communication, a projection node, and teleport services | Uses a simpler structure without cross-simulator state transfer or reconstruction |
 | Observable metrics | `err`, `skew`, and `age` expose projection error, receive-time difference, and data freshness | These reconstruction metrics are generally unnecessary because the combined view does not depend on projection |
 | Suitable observations | Independent processes, asynchronous state transfer, projection updates, and distributed timing behavior | Multi-turtle control and direct state presentation within a shared environment |
+| Noise and real-world effects | Turtlesim is an ideal environment without physical or sensor noise, so `err` is typically zero or close to zero while stationary or fully aligned. In a real system, even if identical noise models are configured for all three simulators, independent sampling, process scheduling, communication, and projection can still introduce additional differences that are difficult to eliminate completely | Turtlesim also excludes real-world noise by default. If noise is introduced, one simulator can apply it to all three turtles under a common time base and model, without the additional loss associated with cross-simulator projection |
 
 Diagnostic metrics:
 
